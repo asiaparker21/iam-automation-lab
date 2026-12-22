@@ -1,0 +1,11 @@
+{
+  "allEmployees": ["sg-iamlab-all-employees"],
+  "departments": {
+    "Finance":     ["sg-iamlab-dept-finance", "sg-iamlab-app-expense-users"],
+    "Engineering": ["sg-iamlab-dept-engineering", "sg-iamlab-app-github-users"],
+    "Sales":       ["sg-iamlab-dept-sales", "sg-iamlab-app-crm-users"]
+  },
+  "titleRules": [
+    { "titleContains": "Manager", "groups": ["sg-iamlab-role-managers"] }
+  ]
+}
