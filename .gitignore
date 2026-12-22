@@ -1,0 +1,14 @@
+# Credentials: never commit
+*.pfx
+*.cer
+*.key
+*.pem
+config/lab-settings.json
+
+# Evidence from real runs stays local
+output/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
