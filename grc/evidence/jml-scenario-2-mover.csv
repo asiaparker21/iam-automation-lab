@@ -1,0 +1,7 @@
+"TimestampUtc","RunId","Action","EmployeeId","UserPrincipalName","Detail","Result","PerformedBy"
+"2026-12-26T20:26:27Z","fa15504e-0f87-4f5f-a229-081f824a855a","Mover","1002","leo.okafor@<domain>","Department 'Finance' -> 'Sales'; JobTitle 'Financial Analyst' -> 'Account Executive'","Success","app-iamlab-jml"
+"2026-12-26T20:26:28Z","fa15504e-0f87-4f5f-a229-081f824a855a","GrantAccess","1002","leo.okafor@<domain>","Add to sg-iamlab-app-crm-users","Success","app-iamlab-jml"
+"2026-12-26T20:26:28Z","fa15504e-0f87-4f5f-a229-081f824a855a","RemoveAccess","1002","leo.okafor@<domain>","Remove from sg-iamlab-app-expense-users","Success","app-iamlab-jml"
+"2026-12-26T20:26:29Z","fa15504e-0f87-4f5f-a229-081f824a855a","RemoveAccess","1002","leo.okafor@<domain>","Remove from sg-iamlab-dept-finance","Success","app-iamlab-jml"
+"2026-12-26T20:26:29Z","fa15504e-0f87-4f5f-a229-081f824a855a","GrantAccess","1002","leo.okafor@<domain>","Add to sg-iamlab-dept-sales","Success","app-iamlab-jml"
+"2026-12-26T20:26:29Z","fa15504e-0f87-4f5f-a229-081f824a855a","SetManager","1002","leo.okafor@<domain>","Manager -> jordan.reyes@<domain>","Success","app-iamlab-jml"

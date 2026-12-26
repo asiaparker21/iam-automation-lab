@@ -1,7 +1,7 @@
 EmployeeId,FirstName,LastName,Department,JobTitle,ManagerEmployeeId,Status
 1000,Jordan,Reyes,Executive,Chief Executive Officer,,Active
 1001,Maya,Patel,Finance,Finance Manager,1000,Active
-1002,Leo,Okafor,Finance,Financial Analyst,1001,Active
+1002,Leo,Okafor,Sales,Account Executive,1000,Active
 1003,Priya,Shah,Engineering,Engineering Manager,1000,Active
 1004,Sam,Nguyen,Engineering,Software Engineer,1003,Active
 1005,Ava,Brooks,Sales,Account Executive,1000,Active
