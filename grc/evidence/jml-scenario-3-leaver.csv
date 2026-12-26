@@ -1,0 +1,5 @@
+"TimestampUtc","RunId","Action","EmployeeId","UserPrincipalName","Detail","Result","PerformedBy"
+"2026-12-26T20:34:31Z","8b0236ef-e7f6-4c3d-8395-41da41c39bfb","Leaver","1004","sam.nguyen@<domain>","Disable account and revoke all sessions","Success","app-iamlab-jml"
+"2026-12-26T20:34:32Z","8b0236ef-e7f6-4c3d-8395-41da41c39bfb","RemoveAccess","1004","sam.nguyen@<domain>","Remove from sg-iamlab-all-employees","Success","app-iamlab-jml"
+"2026-12-26T20:34:32Z","8b0236ef-e7f6-4c3d-8395-41da41c39bfb","RemoveAccess","1004","sam.nguyen@<domain>","Remove from sg-iamlab-app-github-users","Success","app-iamlab-jml"
+"2026-12-26T20:34:32Z","8b0236ef-e7f6-4c3d-8395-41da41c39bfb","RemoveAccess","1004","sam.nguyen@<domain>","Remove from sg-iamlab-dept-engineering","Success","app-iamlab-jml"
