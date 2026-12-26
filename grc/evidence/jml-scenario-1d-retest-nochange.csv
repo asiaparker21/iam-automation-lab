@@ -1,0 +1,2 @@
+"TimestampUtc","RunId","Action","EmployeeId","UserPrincipalName","Detail","Result","PerformedBy"
+"2026-12-26T19:59:46Z","0f5ce75f-7932-4eea-ba3b-5c7c47b80041","NoChange","","","HR feed and Entra ID already match","Success","app-iamlab-jml"

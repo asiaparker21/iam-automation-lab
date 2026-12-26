@@ -1,0 +1,2 @@
+"TimestampUtc","RunId","Action","EmployeeId","UserPrincipalName","Detail","Result","PerformedBy"
+"2026-12-26T20:44:20Z","f8732d46-cd83-4097-832e-17b280ec9b16","RemoveAccess","1005","ava.brooks@<domain>","Remove from sg-iamlab-dept-finance","Success","app-iamlab-jml"
