@@ -1,0 +1,3 @@
+ExceptionId,CheckId,Object,Justification,RiskOwner,ApprovedBy,ApprovedOn,ExpiresOn
+EXC-001,AH-04,asiaparker21*,Lab administrator account; not an HR-sourced employee,Asia Parker,Asia Parker,2026-12-27,2027-06-27
+EXC-002,AH-05,jordan.reyes@*,CEO is the top of the reporting chain,Asia Parker,Asia Parker,2026-12-27,2027-06-27
