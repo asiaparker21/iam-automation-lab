@@ -68,7 +68,7 @@ foreach ($role in Get-MgDirectoryRole -All) {
         $type = $m.AdditionalProperties['@odata.type']
         $roleRows.Add([pscustomobject]@{
             Role          = $role.DisplayName
-            PrincipalType = $type -replace '#microsoft.graph.', ''
+            PrincipalType = ($type -replace '#microsoft.graph.', '')
             Principal     = $m.AdditionalProperties['userPrincipalName'] ?? $m.AdditionalProperties['displayName']
             PrincipalId   = $m.Id
         })

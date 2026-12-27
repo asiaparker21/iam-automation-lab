@@ -3,3 +3,4 @@ EXC-001,AH-04,asiaparker21*,Lab administrator account; not an HR-sourced employe
 EXC-002,AH-05,jordan.reyes@*,CEO is the top of the reporting chain,Asia Parker,Asia Parker,2026-12-27,2027-06-27
 EXC-003,AH-01,Global Administrator,Single-person lab; a second Global Administrator would need its own MFA and monitoring,Asia Parker,Asia Parker,2026-12-27,2027-03-27
 EXC-004,AH-02,asiaparker21*,Personal Microsoft account; two-step verification is enforced by the account itself and not visible to the tenant (compensating control); plan: move admin work to a cloud-only admin with tenant-registered MFA,Asia Parker,Asia Parker,2026-12-27,2027-03-27
+EXC-005,CR-06,app-iamlab-jml,Write permissions required for JML automation; scope reviewed each quarter,Asia Parker,Asia Parker,2026-12-27,2027-03-27
