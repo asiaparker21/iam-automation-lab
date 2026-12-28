@@ -7,7 +7,7 @@ BeforeAll {
 Describe 'Get-IamLabUpn' {
     It 'builds first.last in lowercase' {
         Get-IamLabUpn -FirstName 'Maya' -LastName 'Patel' -Domain $domain |
-            Should -Be 'maya.patel@contoso.onmicrosoft.com'
+            Should -Be 'this-should-fail@contoso.onmicrosoft.com'
     }
     It 'removes accents and punctuation' {
         Get-IamLabUpn -FirstName 'José' -LastName "O'Brien" -Domain $domain |
