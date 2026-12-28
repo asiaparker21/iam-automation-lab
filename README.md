@@ -47,8 +47,8 @@ Each of these was found by the lab itself, fixed, and recorded as a risk with ev
 | Finding | What changed |
 | --- | --- |
 | The first JML run logged every group grant as `Success` when none had been applied | Fixed the Graph permission and made every Graph error stop the run. [Incident write-up](grc/evidence/jml-scenario-1-incident.md), risk R-09 |
-| A leaver's access was recorded as removed but was still open | The first scheduled run flagged it; access removed and re-verified the same day. [Verified report](grc/evidence/access-hygiene-verified-2026-12-28.md), risk R-10 |
-| The first access review defaulted every row to Keep and approved a mis-assigned admin role | Privileged rows now default to Remove; the role was removed. [Access review](grc/evidence/access-review-2026-Q4.csv) |
+| A leaver's access was recorded as removed but was still open | The first automated report run flagged it; access removed and re-verified the same day. [Verified report](grc/evidence/access-hygiene-verified-2026-12-28.md), risk R-10 |
+| The first access review defaulted every row to Keep and approved a mis-assigned directory role | Privileged rows now default to Remove; the role was removed. [Access review](grc/evidence/access-review-2026-Q4.csv) |
 
 ## Governance
 
@@ -62,6 +62,8 @@ Each of these was found by the lab itself, fixed, and recorded as a risk with ev
 ## Results
 
 ![Weekly report summary in GitHub Actions](docs/screenshots/actions-summary.png)
+
+*The first automated report run, Dec 28. It caught AH-03: a leaver still in a project group after that access was recorded as removed. Fixed and re-verified the same day (R-10).*
 
 ## Run it yourself
 
