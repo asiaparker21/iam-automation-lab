@@ -51,8 +51,8 @@ jobs:
           finally {
               foreach ($file in Get-ChildItem output -File) {
                   (Get-Content $file.FullName) `
-                      -replace '[A-Za-z0-9-]+\.onmicrosoft\.com', '<domain>' `
-                      -replace '[A-Za-z0-9._%+-]+_[A-Za-z0-9.-]+#EXT#', '<external>#EXT#' |
+                      -replace '[A-Za-z0-9-]+\.onmicrosoft\.com', '[domain]' `
+                      -replace '[A-Za-z0-9._%+-]+_[A-Za-z0-9.-]+#EXT#', '[external]#EXT#' |
                       Set-Content $file.FullName
               }
               Get-ChildItem output -Filter *.md | Get-Content | Add-Content $summary
