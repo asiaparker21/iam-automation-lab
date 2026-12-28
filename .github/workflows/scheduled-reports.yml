@@ -1,0 +1,68 @@
+name: scheduled-reports
+
+on:
+  schedule:
+    - cron: '17 13 * * 1'   # Mondays 13:17 UTC (8:17 AM Eastern in winter)
+  workflow_dispatch:         # adds a manual "Run workflow" button
+
+permissions:
+  id-token: write   # lets the job request a GitHub OIDC token
+  contents: read
+
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Sign in to Entra ID with OIDC (no secret)
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: Install Microsoft Graph modules
+        shell: pwsh
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          $modules = 'Microsoft.Graph.Authentication', 'Microsoft.Graph.Users', 'Microsoft.Graph.Groups',
+                     'Microsoft.Graph.Applications', 'Microsoft.Graph.Identity.DirectoryManagement',
+                     'Microsoft.Graph.Identity.SignIns'
+          foreach ($m in $modules) { Install-Module $m -RequiredVersion 2.42.0 -Force }
+
+      - name: Run access and credential reports
+        shell: pwsh
+        run: |
+          $token = az account get-access-token --resource-type ms-graph --query accessToken --output tsv
+          Write-Host "::add-mask::$token"
+          Connect-MgGraph -AccessToken (ConvertTo-SecureString $token -AsPlainText -Force) -NoWelcome
+
+          # Public repo: logs, the Summary page and artifacts are visible to others.
+          # Keep raw tables out of the log, then redact domains and external account names.
+          $summary = $env:GITHUB_STEP_SUMMARY
+          $env:GITHUB_STEP_SUMMARY = $null
+          $failure = $null
+          try {
+              ./scripts/Get-AccessHygieneReport.ps1 | Out-Null
+              ./scripts/Get-AppCredentialExpiry.ps1 -FailOnHigh | Out-Null
+          }
+          catch { $failure = $_ }
+          finally {
+              foreach ($file in Get-ChildItem output -File) {
+                  (Get-Content $file.FullName) `
+                      -replace '[A-Za-z0-9-]+\.onmicrosoft\.com', '<domain>' `
+                      -replace '[A-Za-z0-9._%+-]+_[A-Za-z0-9.-]+#EXT#', '<external>#EXT#' |
+                      Set-Content $file.FullName
+              }
+              Get-ChildItem output -Filter *.md | Get-Content | Add-Content $summary
+          }
+          if ($failure) { throw $failure }
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ github.run_id }}
+          path: output/
+          retention-days: 90
